@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946515;
-	b=yFryEcNPK+w7cxw1vUjlX5+ceZEfizkxKMuifLG6/M0o4ZoLkU7z7bPqn2S8Ne/LW1dn
-	 WcTRHRlezs8SAC3kedkdsM53k1c4I0L1+udYhquM9kaaZVIjabVFaosN0gcigyMuUo5Uf
-	 9MyknunrXcEe1DwjnR95iwvdvcE0bu8ZrhP1EVX4uxc4LbWKP7qc1wI2v6e2yRbeSxvGo
-	 vVyaMiwl9XImmuUbB+bsAcpTkKHUZddseN1wiOgeOuEviXt17WkeHY17vMTMxRpbN3o3x
-	 CKvqQM6wx0GhlTqizGEJzoS3uhTi464cvBojz4dLTlinZ5AHNnKt7gM5e27wA2RxqwQ==
+	t=1798403558;
+	b=zCUCVmA6L7V85h2I+HSKDPQvTvkzavWFZeQlSYxUTfNSVBR720TmVV4v9OE05P4apVSl
+	 ANz2STFYIIPVfkRWoTlO4g5ms3Iz/02xNNqg7OpvmGPRoelBXhtqXTeu/NLM1WMDoVnBF
+	 OgJ0uRE8XjKz2/TTlMOe0DNqX7MfdDd2Xnqjo06o4T1+KF+tmNv07S/gGBXR7nd0mXm8t
+	 YDs6MGM79kpQKnT2A2fi0Yui1OkMZf8/HPODHtsaaysWMRVeQBqr5MoXGQi1It5hDdeAp
+	 YjjxKwG4lxisi811geji51TL7uLZk6ZpyBkDb+6s/AFySrxnsjTsg+FXVBqHM34E38w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946515;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t6YsZ7gniXDsLuCKdXebH9i1IWehaUfUAZfCDuOrKkY=;
-	b=yeol/GBSik7aejZ56PVuwmBfJ9qzKIJQtyITtaEteVs79X/loYnlS4wUMwm9p0qCkIkc
-	 6xRS0oGE0b0z5NwUQDJeNWGGH+delhIHmR1pNgE3ZPNTHSCslBryKY9vgdgP5yzf1n3+W
-	 I2dNgliXnrNB1x+/aTJMIzNCNbYpg6nnwJgIRUGAQWZSMqYDp5hjifNEyY4ETHDys0uHN
-	 Fu+t/pdeBDn9oUHSjyx/himpNO7KxrnGnCmmmA00DovBaVRLdeAkeJHC/zIpC3E5b7f15
-	 6budRWbFPuOfHVYUdFcqUm1IAFsHUzyUIalUm8U1pHkSZByPm/sO2Y7QdsuFq7sBQjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798403558;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hk1EcXDUIFroQ//V/LOiKrA6b4MU1oNio3mIL4NPS9w=;
+	b=mvhlzmIeq/f6Cn8ioQ7T8jmUg/un4Q7sPsexvY0mnyuuSgqEHTBKIDYn7JN3uSc/XU5P
+	 dXgtQ4aCUx6vOL9QL27tQnpZICKmAt4bLQn3KPO/rPTMqAb1eyAoMnemXfhsr1J2h3vre
+	 Z39oVQ2BYvlNRgs9VPKOOz1ZQBetKmxeJ2sCSMKhOro0MJOVAg+FbUBz4E+P1937iv+iz
+	 Kq3tnvl64xEJAUUIAHwUKqDsdXsqrla7UfUI0ch2aQDuaiuhV6f1H6OFj4Q9WLs7xjow3
+	 RTJ1QV2ZpijNFmofoBdstRmqme2Qwo6xkmWvpp/NiR+xqF5Tfn8meVBmZI2/LQWGqlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMUeU3F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=O8glIC77;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EFE606A68D;
-	Tue, 22 Dec 2026 13:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B20F1606A321
+	for <lkmm@lists.linux.dev>; Sun, 27 Dec 2026 20:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B20F1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMUeU3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DF1A1F000DC;
-	Tue, 22 Dec 2026 13:35:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946514;
-	bh=t6YsZ7gniXDsLuCKdXebH9i1IWehaUfUAZfCDuOrKkY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OvMUeU3FZfVb3gWRuH0fEawALeqSAe0sQ9pri+R/+bfzCAizRqTuGU61axhhyxzFw
-	 NgmegD+NAct7+LOIuM2PhQ0ZQJsKS52xrQIw424WKVnguSntkBi3rLnaxxFbCcAXnA
-	 Z4wWR1Nx7mpEGxjeId7+rC+vNGE+VfLk0HX+mtKh0UXgB0hR8s2OfX9BqC8jZoPMv3
-	 JxC5pWgMVhjNukAMUU5NYwjpcEgqE2JQHFs5pqV0CTudZh3Z0HGBaAGFtFygkajS4t
-	 eXoAcS7VxbNT0G+3aslcXDFU3Nm2Luhap50SqpvTI3zmhq6A5ax9BrxEiYKAWWjUY3
-	 xux5ydB6oAzKA==
-From: Puranjay Mohan <puranjay@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Puranjay Mohan <puranjay@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=O8glIC77
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1798403550;
+	bh=hk1EcXDUIFroQ//V/LOiKrA6b4MU1oNio3mIL4NPS9w=;
+	h=From:To:Cc:Subject:Date:From;
+	b=O8glIC775WZ3MwDGDUG0SIwGm3erVQpUqmdx54CdoelfkAg3nRMEsImQbv6e9Ju7C
+	 R/vEOlAuAGfjQBYp47SvIxzqLF3oIbm3eNFTRDk0QJMqwm1kTORnNRQD5JgdghIetS
+	 izCIf+U+qBPK2fP4fhWF9ksZoFMKho1mTmeVl0lHwG/Q4g+HmwG/bXsIA2K41r+yam
+	 uQ2y6GNR9L+0Shhu/81Cfm/9R1yfJGPj26qV5rMThBGpz8b98Mptr8gmCqoq1OYCL8
+	 DUxTYa+Oke5g4eUsW8qmUtdZTphkRccNv/2vGvWy0ffmsRdqn/bBsgCpxQ8taig+Z0
+	 2LltEc12o7AWQ==
+Received: from thinkos.internal.efficios.com (unknown [146.71.12.245])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jyB3d6Gpjzkb0;
+	Sun, 27 Dec 2026 15:32:29 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	rcu@vger.kernel.org,
-	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
+	linux-kernel@vger.kernel.org,
 	Alan Stern <stern@rowland.harvard.edu>,
 	Andrea Parri <parri.andrea@gmail.com>,
+	Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Boqun Feng <boqun@kernel.org>,
 	Nicholas Piggin <npiggin@gmail.com>,
 	David Howells <dhowells@redhat.com>,
 	Jade Alglave <j.alglave@ucl.ac.uk>,
 	Luc Maranget <luc.maranget@inria.fr>,
-	Akira Yokosawa <akiyks@gmail.com>,
-	Daniel Lustig <dlustig@nvidia.com>,
+	lkmm@lists.linux.dev,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>,
+	linux-parisc@vger.kernel.org,
 	linux-arch@vger.kernel.org,
-	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 15/15] samples: Add a cache on RCU pseudo-transactions with a lock per node
-Date: Tue, 22 Dec 2026 05:34:20 -0800
-Message-ID: <20261222133421.1669848-16-puranjay@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	netdev@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Daniel Lustig <dlustig@nvidia.com>
+Subject: [RFC PATCH 0/4] rcu: Order initialization before the stores after rcu_assign_pointer()
+Date: Sun, 27 Dec 2026 15:32:22 -0500
+Message-ID: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: lkmm@lists.linux.dev
 List-Id: <lkmm.lists.linux.dev>
 List-Post: <mailto:lkmm@lists.linux.dev>
@@ -94,95 +95,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:28AM -0500, Mathieu Desnoyers wrote:
-> Show RCU pseudo-transactions under fine-grained locking.  The sample is
-> the cache of the mutex sample, with a spinlock in every entry, every
-> bucket and the head of the list.  A writer holds the lock of every node
-> whose links its transaction changes, except a new entry, which no other
-> writer can reach yet.  So deletions and updates of entries that are not
-> neighbours, in a bucket or in the list, run in parallel.  Insertions,
-> evictions and second chances still meet at the head of the list.
+On arm64 and parisc, the memory model allows an RCU reader to see an object
+before its initialization. The reader would then follow an invalid pointer,
+and could crash the kernel.
 
-On the workload it ships, the per-node-lock cache is slower than the
-single mutex at every writer count.  7/8 of the writes are insertions
-or updates, and with 512 keys over 128 entries most of those are new
-keys going into a full cache.  Each of those is up to CACHE_CHANCES + 2
-separate commits (the second chances, the eviction, the link), each
-with its own plan, lock and validate, and all of them take
-cache_lru.lock.  Writes per second, nr_lookups=2, 5 s per point, a
-kernel without debug options, in a 32-vCPU arm64 KVM guest:
+This needs an updater which does two steps in the same critical section:
 
-  writers   mutex   node_lock
-     1      1.12M     283K
-     2       998K     322K
-     4       828K     326K
-     8       811K     305K
-    16       830K     266K
+- it publishes an object with rcu_assign_pointer(),
+- it then stores a pointer to this object in another place, without
+  rcu_assign_pointer().
 
-Even one writer is 4x slower, and from two writers on it retries more
-plans than it completes writes (1.89M retries for 1.61M writes in 5 s
-at two writers).
+rcu_assign_pointer() orders the initialization of the object before its own
+store, but not before this later store. These updaters do the two steps:
 
-The protocol does pay off on a workload the sample doesn't run.  With
-12 hash bits, 4096 keys and CACHE_SIZE 4096, nothing is evicted and
-most writes (78%) are updates in place; there it wins, 3.84M against
-1.84M writes/s at two writers, 6.36M against 1.52M at four, and 3.69M
-against 1.44M at 16.
+- RCU lists, when an entry is added and the entry before it is then
+  deleted: sctp, nf_tables, mac80211 and TCP congestion control.
+- RCU lists which are also read backward. list_add_rcu() alone does both
+  steps, for ->next and then for ->prev: the namespace tree.
+- rbtrees, when the insertion does a rotation: xfrm and nexthop.
 
-Since the cover letter points at this sample for fine-grained locking,
-could the report print writes per second, the defaults (or module
-parameters for the key space, the size and the insert/update/delete mix)
-pick a workload where per-node locking helps?  A short comparison like
-the above in the cover letter would back the claim better than the
-sample alone.
+Only the list users in networking and most users of the rbtree were
+checked. Other code can have the same problem.
 
-On "entries that are not neighbours ... run in parallel": deleting A
-and C from A -> B -> C both take B's lock (A's next, C's prev), and the
-same holds in a bucket through pprev and hnext.  "Entries whose lock
-sets are disjoint" is what holds.  The
-comment at the top of the file and rcu_txn.rst say the same.
+The comment of RCU_INIT_POINTER() allows the second store without any
+ordering. This was correct until v3.15, when rcu_assign_pointer() had a
+write barrier. Commit 88c1863066cc ("rcu: Define rcu_assign_pointer() in
+terms of smp_store_release()") replaced it with a store-release. The order
+was lost on arm64 then, and on parisc in v5.9. This series gives it back,
+and keeps the store-release. The other architectures did not lose it.
 
-[...]
+This was found by reading the code. The Linux kernel memory model (LKMM),
+the arm64 model of herd7 and the PA-RISC 2.0 manual allow it. It was not
+reproduced on hardware, and I know of no report.
 
-> +static void cache_lock_init(spinlock_t *lock)
-> +{
-> +	spin_lock_init(lock);
-> +	lock_set_cmp_fn(lock, cache_lock_cmp, NULL);
-> +}
+The patches do the following:
 
-The cmp_fn lives in the lock class, and every cache lock is of the one
-class of this spin_lock_init() call site, so the bucket locks set up in
-cache_init() already set it for all of them.  As is, every insertion
-pays an irqs-off class lookup under PROVE_LOCKING, and it reads as if
-the order were set per lock.  One call at init, with a comment that it
-covers the class, would be clearer.
+- Patch 1 adds smp_wmb__before_release(). It is a write barrier on arm64
+  and parisc, and is empty on the other architectures.
+- Patch 2 adds it to the LKMM.
+- Patch 3 uses it in rcu_assign_pointer(), with litmus tests.
+- Patch 4 fixes the ->prev updates for the readers which walk a list
+  backward.
 
-[...]
+The cost is one more "dmb ishst" on arm64, and one more "sync" on parisc,
+for each rcu_assign_pointer() of a pointer which is not a constant NULL. In
+an arm64 defconfig, without drivers/ and arch/, this adds about 1270
+barriers. I did not measure the cost at run time.
 
-> + * A writer does each operation in four steps.  The operation is one RCU
-> + * read-side critical section, from the plan to the commit.
+Two other ways add fewer barriers on arm64. Neither covers the code which
+has its own RCU lists and trees. This is why the fix is in
+rcu_assign_pointer() for now. One of them could replace it later, once the
+users are checked:
 
-An insertion into a full cache is several sections (one per
-cache_evict() round, then cache_link()), so this holds per
-transaction, not per operation.  "Each transaction, from its plan to
-its commit, is one RCU read-side critical section" matches the code,
-and the lifetime argument only needs that.
+- Use the new barrier only in the RCU list and rbtree functions.
+- Use a store-release in the RCU deletion functions. This needs no new
+  barrier function. But it adds a barrier to each deletion on architectures
+  which do not have the problem, such as riscv and powerpc. The rbtree
+  would need its own fix, in the rotations.
 
-[...]
+The patches are marked for the stable kernels. Patches 1 and 2 are there
+because patch 3 needs them.
 
-> + * that the writer drops.  An insertion is dropped when another writer inserted
-> + * the key first.  An update is dropped when another writer removed the entry
-> + * first.
+Question for the reviewers: is the cost in rcu_assign_pointer() acceptable
+on arm64 and parisc for now, or do you prefer one of the two other ways?
 
-An update goes by key (want == NULL), so if another writer deletes the
-entry and inserts the key again, the update replaces that new entry
-and counts as an update.  "When the writer no longer finds the key" is
-what the code does.
+Request to the arm64 and parisc maintainers: could you please test this
+series? It was not run on these architectures. These results would help:
 
-The points from my reply to patch 14 apply here too: cache_init()
-returns 0 whatever the checks found, the run sits in module_init(),
-the thread names drop the index (and clang W=1 fails the same way),
-and the thread counts are clamped silently.
+- a build and a boot test,
+- the cost of the new barrier, for a workload with many RCU updates,
+- if you know it, whether your CPUs reorder a store-release and a later
+  store in practice.
 
-Thanks,
-Puranjay
+Testing: each patch was built on x86-64. The series adds no instruction
+there. On arm64, the main directories were compiled, but no kernel was
+linked. parisc was not built, and nothing was booted. The ordering was only
+checked with herd7.
+
+This series was developed with assistance from an LLM.
+
+Based on v7.4.
+
+Mathieu Desnoyers (4):
+  locking/barriers: Introduce smp_wmb__before_release()
+  tools/memory-model: Add smp_wmb__before_release()
+  rcu: Order initialization before the stores after rcu_assign_pointer()
+  rculist: Fix the ->prev updates for the readers of
+    list_bidir_prev_rcu()
+
+ Documentation/RCU/whatisRCU.rst               |  3 +-
+ Documentation/litmus-tests/README             | 11 ++++++
+ .../rcu/RCU-list-add+assign+del.litmus        | 38 +++++++++++++++++++
+ .../rcu/RCU-list-add+release+del.litmus       | 38 +++++++++++++++++++
+ .../rcu/RCU-rbtree-link+assign+rotate.litmus  | 35 +++++++++++++++++
+ .../rcu/RCU-rbtree-link+release+rotate.litmus | 34 +++++++++++++++++
+ Documentation/memory-barriers.txt             | 24 ++++++++++++
+ arch/arm64/include/asm/barrier.h              |  3 ++
+ arch/parisc/include/asm/barrier.h             |  6 +++
+ include/asm-generic/barrier.h                 | 33 ++++++++++++++++
+ include/linux/rculist.h                       | 13 +++++--
+ include/linux/rcupdate.h                      | 10 ++++-
+ scripts/checkpatch.pl                         |  1 +
+ .../Documentation/explanation.txt             | 10 ++++-
+ .../Documentation/herd-representation.txt     |  3 +-
+ .../Documentation/litmus-tests.txt            |  7 ++--
+ tools/memory-model/Documentation/ordering.txt |  5 ++-
+ tools/memory-model/Documentation/recipes.txt  |  7 ++--
+ tools/memory-model/linux-kernel.bell          |  1 +
+ tools/memory-model/linux-kernel.cat           |  3 +-
+ tools/memory-model/linux-kernel.def           |  3 +-
+ 21 files changed, 270 insertions(+), 18 deletions(-)
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-list-add+assign+del.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-list-add+release+del.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-rbtree-link+assign+rotate.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-rbtree-link+release+rotate.litmus
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.47.3
+
